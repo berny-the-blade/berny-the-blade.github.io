@@ -65,6 +65,9 @@ html.tile-3d .board-tile{background:linear-gradient(160deg,#fbf3dc 0%,#f0e2bc 55
 .player-panel:has(> span.text-\[10px\]) > .gap-0\.5{grid-area:t;justify-self:start}
 /* "Você" hides while the move timer shows under the bottom seat */
 [data-me="1"][data-timer="1"]::after{display:none}[data-me="1"]:has(+ *)::after{display:none}.player-panel:has(> span.text-\[10px\]) [style*="bottom: -6px"][style*="right: -7px"]{bottom:4px!important;right:-5px!important}html.side-web:not(.back-br) .tile-back::after{background:none}button[aria-label="Resume game"]{background:rgba(0,0,0,0.45)!important;border-color:rgba(255,255,255,0.18)!important;box-shadow:0 1px 3px rgba(0,0,0,0.4)!important}
+
+/* 2026-12-03: table rail: a wooden cushion edge round the felt (3D-ish, flat) */
+.board-area{border:none!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px #050302,inset 0 0 0 3px #5a3418,inset 0 0 0 5px #8a5a2c,inset 0 0 0 6px #3d2312,inset 0 0 0 7px #140a04,inset 0 0 22px 2px rgba(0,0,0,.55)!important}
 </style>
 </head>
 <body>
