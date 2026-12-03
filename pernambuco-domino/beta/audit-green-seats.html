@@ -58,11 +58,13 @@ html.tile-3d .board-tile{background:linear-gradient(160deg,#fbf3dc 0%,#f0e2bc 55
 .domino-tile{background:linear-gradient(145deg,#fbf3dc 0%,#eddcb2 100%)!important}
 </style>
 <style>
-/* audit: top seat as one card like the sides (beta only): avatar, name under it, tiles to its right */
-.player-panel:has(> span.text-\[10px\]){display:grid!important;grid-template-columns:auto auto;grid-template-areas:"a t" "n t";align-items:center;justify-items:center;justify-content:center;column-gap:8px;row-gap:1px}
+/* audit: top seat as one card like the sides (beta only): avatar, name under it, tiles to its right; no extra height */
+.player-panel:has(> span.text-\[10px\]){display:grid!important;grid-template-columns:auto auto;grid-template-areas:"a t" "n t";align-items:center;justify-items:center;justify-content:center;column-gap:8px;row-gap:0!important;padding-top:0!important;padding-bottom:0!important;margin-bottom:0!important}
 .player-panel:has(> span.text-\[10px\]) > [data-seat]{grid-area:a}
 .player-panel:has(> span.text-\[10px\]) > span.text-\[10px\]{grid-area:n;line-height:1.1}
 .player-panel:has(> span.text-\[10px\]) > .gap-0\.5{grid-area:t;justify-self:start}
+/* "Você" hides while the move timer shows under the bottom seat */
+[data-me="1"][data-timer="1"]::after{display:none}
 </style>
 </head>
 <body>
@@ -91,6 +93,19 @@ function tag(){
 var t=null;
 new MutationObserver(function(){clearTimeout(t);t=setTimeout(tag,120);}).observe(document.body,{childList:true,subtree:true});
 tag();
+})();</script>
+<script>(function(){
+function timer(){
+  var me=document.querySelector('[data-me="1"]');
+  if(!me) return;
+  me.removeAttribute('data-timer');
+  var box=me.parentElement, hit=false;
+  if(box){ var kids=box.querySelectorAll('*'); for(var i=0;i<kids.length;i++){ var k=kids[i]; if(k.children.length===0 && /^\s*\d+s\s*$/.test(k.textContent||'')){hit=true;break;} } }
+  if(hit) me.setAttribute('data-timer','1');
+}
+var t=null;
+new MutationObserver(function(){clearTimeout(t); t=setTimeout(timer,150);}).observe(document.body,{childList:true,subtree:true,characterData:true});
+timer();
 })();</script>
 </body>
 </html>
