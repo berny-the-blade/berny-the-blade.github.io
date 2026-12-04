@@ -71,6 +71,8 @@ html.tile-3d .board-tile{background:linear-gradient(160deg,#fbf3dc 0%,#f0e2bc 55
 /* 2026-12-03: hand tray in the same wood as the table rail */
 .my-hand{background:linear-gradient(180deg,#4a2c15 0%,#2e1a0b 100%)!important;border:1.5px solid #5a3418!important}
 .my-hand.my-turn{border-color:rgba(250,204,21,.6)!important}
+/* 2026-12-03 audit: the last played tile keeps a thin warm outline and shadow, not a strong yellow glow */
+@keyframes last-played-glow{0%,100%{box-shadow:0 0 0 1px rgba(233,195,73,.55),0 2px 4px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 1px rgba(255,224,136,.85),0 2px 6px rgba(0,0,0,.45)}}
 </style>
 </head>
 <body>
