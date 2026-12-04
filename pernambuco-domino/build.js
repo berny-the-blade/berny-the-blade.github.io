@@ -10,8 +10,9 @@
 // - Transpiles JSX -> React.createElement(...) via @babel/preset-react
 //   (classic runtime — app relies on global React/ReactDOM from CDN UMD).
 // - Minifies + mangles the transpiled output with Terser.
-// - Also minifies the three trailing plain <script> blocks (service worker
-//   registration, wake lock, EN/PT translator) with Terser directly.
+// - Also minifies the five trailing plain <script> blocks (service worker
+//   registration, wake lock, EN/PT translator, and since 2026-12-03 the two
+//   seat-tag scripts of the green table) with Terser directly.
 // - Minifies the inline <style> block with clean-css.
 // - Removes the @babel/standalone CDN <script> tag (no longer needed since
 //   JSX is now pre-compiled).
@@ -125,7 +126,9 @@ async function main() {
   });
   if (minifiedApp.error) throw minifiedApp.error;
 
-  // --- Locate + minify the three trailing plain <script> blocks ---
+  // --- Locate + minify the trailing plain <script> blocks ---
+  // Service worker, wake lock, translator, and (2026-12-03) the two seat-tag scripts of the green
+  // table (data-me / data-dorme-first / data-hit44, then data-timer).
   const afterBabel = html.slice(babelCloseTagEnd);
   const scriptTagRe = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
   const trailingScripts = [];
@@ -133,9 +136,10 @@ async function main() {
   while ((m = scriptTagRe.exec(afterBabel)) !== null) {
     trailingScripts.push({ full: m[0], body: m[1], index: m.index });
   }
-  if (trailingScripts.length !== 3) {
+  const EXPECTED_TRAILING = 5;
+  if (trailingScripts.length !== EXPECTED_TRAILING) {
     throw new Error(
-      `Expected exactly 3 trailing inline <script> blocks after the babel block, found ${trailingScripts.length}. ` +
+      `Expected exactly ${EXPECTED_TRAILING} trailing inline <script> blocks after the babel block, found ${trailingScripts.length}. ` +
         'index.html structure may have changed — update build.js.'
     );
   }
