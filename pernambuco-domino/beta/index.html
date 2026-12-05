@@ -102,6 +102,11 @@ html.seat-bare .player-panel.batida [data-seat],html.seat-bare .player-panel.loc
 [data-me="1"]::after{font-size:15px;margin-top:5px!important;line-height:15px}
 /* 2026-12-05: no "Você" under your own avatar (bottom seat, your face, your tiles say it); the seconds show only in the last 10, the ring does the rest */
 [data-me="1"]::after{display:none!important}[data-me="1"]{margin-bottom:8px!important}
+/* no green frame round your panel on your turn: no other seat has one, the ring says it */
+html.seat-bare .my-hand.my-turn{border-color:#5a3418!important}
+/* the opener's gold glow stays inside the table, like the winner's (the side column cut it off square) */
+@keyframes seat-open-ring{0%,100%{box-shadow:0 0 0 0 rgba(233,195,73,0)}25%,75%{box-shadow:0 0 0 3px rgba(233,195,73,.95),0 0 8px 3px rgba(233,195,73,.7)}50%{box-shadow:0 0 0 2px rgba(233,195,73,.6),0 0 5px 2px rgba(233,195,73,.4)}}
+.player-panel.opener[style*="width: 48px"]{overflow:visible!important;position:relative;z-index:2}
 /* the partner's name sat 5px lower under its avatar than the side players' names do */
 .player-panel:has(> span.text-\[10px\]) > span.text-\[10px\]{position:relative;top:-5px}
 /* the turn ring wins over the one-off "Abriu!" glow, which otherwise replaced it on the opener's seat */
