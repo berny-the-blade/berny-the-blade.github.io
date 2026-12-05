@@ -62,13 +62,14 @@ html.tile-3d .board-tile{background:linear-gradient(160deg,#fbf3dc 0%,#f0e2bc 55
 </style>
 <style>
 /* audit: top seat as one card like the sides (from the beta, live since 3 Dec): avatar, name under it, tiles to its right; no extra height */
-.player-panel:has(> span.text-\[10px\]){display:grid!important;grid-template-columns:auto auto;grid-template-areas:"a t" "n t";align-items:center;justify-items:center;justify-content:center;column-gap:8px;row-gap:0!important;padding-top:10px!important;padding-bottom:0!important;margin-bottom:0!important}
+.player-panel:has(> span.text-\[10px\]){position:relative;display:grid!important;grid-template-columns:auto auto;grid-template-areas:"a t" "n t";align-items:center;justify-items:center;justify-content:center;column-gap:8px;row-gap:0!important;padding-top:10px!important;padding-bottom:0!important;margin-bottom:0!important}
 .player-panel:has(> span.text-\[10px\]) > [data-seat]{grid-area:a}
 .player-panel:has(> span.text-\[10px\]) > span.text-\[10px\]{grid-area:n;line-height:1.1}
 .player-panel:has(> span.text-\[10px\]) > .gap-0\.5{grid-area:t;justify-self:start}
-/* 2026-12-04: Abriu!, Toquei! and the away tag hang under the partner's name. They share the name's grid cell and are moved
-   with translate, so they never take a grid row: a row of their own made the partner panel taller and the felt border grew with it. */
-.player-panel:has(> span.text-\[10px\]) > .abriu-badge, .player-panel:has(> span.text-\[10px\]) > .animate-bounce-in, .player-panel:has(> span.text-\[10px\]) > [data-train-lack]{position:absolute;grid-area:n;justify-self:center;align-self:end;margin:0!important;translate:0 calc(100% + 2px);z-index:2}
+/* 2026-12-05: Abriu!, Toquei! and the away tag sit in the wood to the left of the partner's avatar. Under the name (4 Dec) they lay on the top-left score dial (Bernd). Out of flow, so the panel keeps its height. */
+.player-panel:has(> span.text-\[10px\]) > .abriu-badge, .player-panel:has(> span.text-\[10px\]) > .animate-bounce-in, .player-panel:has(> span.text-\[10px\]) > [data-train-lack]{position:absolute;grid-area:a;justify-self:center;align-self:center;margin:0!important;translate:calc(-50% - 22px) 0;z-index:2}
+/* narrower than 360px there is no room between the pause button and the avatar: the tag covers the name while it shows */
+@media (max-width:359px){.player-panel:has(> span.text-\[10px\]) > .abriu-badge, .player-panel:has(> span.text-\[10px\]) > .animate-bounce-in, .player-panel:has(> span.text-\[10px\]) > [data-train-lack]{grid-area:n;translate:0 0}}
 /* "Você" hides while the move timer shows under the bottom seat */
 [data-me="1"][data-timer="1"]::after{display:none}[data-me="1"]:has(+ *)::after{display:none}.player-panel:has(> span.text-\[10px\]) [style*="bottom: -6px"][style*="right: -7px"]{bottom:4px!important;right:-5px!important}html.side-web:not(.back-br) .tile-back::after{background:none}button[aria-label="Resume game"]{background:rgba(0,0,0,0.45)!important;border-color:rgba(255,255,255,0.18)!important;box-shadow:0 1px 3px rgba(0,0,0,0.4)!important}
 
