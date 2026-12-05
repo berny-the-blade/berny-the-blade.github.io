@@ -91,7 +91,7 @@ html.seat-bare .my-hand.my-turn [data-seat]{animation:seat-turn-ring 1.4s ease-i
 .text-\[10px\].font-bold.whitespace-nowrap{font-size:15px!important}
 .player-panel[style*="width: 48px"]>div.text-center.font-bold{font-size:14px!important;max-width:46px!important}
 /* "Você" stays under your avatar all the time; the countdown, "Toquei!" and "Abriu!" go below it (it used to swap with them) */
-.my-hand div:has(>[data-seat]){min-height:86px}[data-me="1"]{margin-bottom:19px!important}
+.my-hand div:has(>[data-seat]){min-height:86px;box-sizing:border-box;padding-top:9px}[data-me="1"]{margin-bottom:19px!important}
 /* 2026-12-05: the winner's ring stays inside the table. At the side seats the wide glow ran past the wooden border and the narrow column cut it off square (Bernd). */
 @keyframes seat-bat-ring{0%,100%{box-shadow:0 0 0 3px #e9c349,0 0 6px 2px rgba(233,195,73,.55)}50%{box-shadow:0 0 0 4px #ffe088,0 0 9px 3px rgba(233,195,73,.85)}}
 html.seat-bare .player-panel.batida [data-seat],html.seat-bare .player-panel.lock-winner [data-seat]{animation:bateu-beat-seat 1.1s ease-in-out infinite,seat-bat-ring 1.1s ease-in-out infinite}
