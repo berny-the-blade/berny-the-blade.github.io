@@ -102,6 +102,8 @@ html.seat-bare .player-panel.batida [data-seat],html.seat-bare .player-panel.loc
 [data-me="1"]::after{font-size:15px;margin-top:5px!important;line-height:15px}
 /* 2026-12-05: no "Você" under your own avatar (bottom seat, your face, your tiles say it); the seconds show only in the last 10, the ring does the rest */
 [data-me="1"]::after{display:none!important}[data-me="1"]{margin-bottom:8px!important}
+/* the partner's name sat 5px lower under its avatar than the side players' names do */
+.player-panel:has(> span.text-\[10px\]) > span.text-\[10px\]{position:relative;top:-5px}
 /* the turn ring wins over the one-off "Abriu!" glow, which otherwise replaced it on the opener's seat */
 html.seat-bare .player-panel.active-turn.opener [data-seat]{animation:seat-turn-ring 1.4s ease-in-out infinite}
 .player-panel.active-turn[style*="width: 48px"]{overflow:visible!important;position:relative;z-index:2}
